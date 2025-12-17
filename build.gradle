@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+	id 'jacoco'
 }
 
 repositories {
@@ -10,7 +11,6 @@ dependencies {
     testImplementation platform("org.junit:junit-bom:5.9.3")
     testImplementation "org.junit.jupiter:junit-jupiter"
     testImplementation "org.assertj:assertj-core:3.24.2"
-	testImplementation "org.jacoco:jacoco-maven-plugin:0.8.14"
 }
 
 group = 'org.douggschwind'
@@ -24,6 +24,16 @@ tasks.withType(JavaCompile) {
 
 test {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport // report is always generated after tests run
+}
+
+jacocoTestReport {
+    dependsOn test // tests are required to run before generating the report
+}
+
+jacoco {
+    toolVersion = "0.8.9"
+    reportsDirectory = layout.buildDirectory.dir('build/test-results/jacoco')
 }
 
 tasks.withType(Test) {
